@@ -51,6 +51,7 @@ const availableLocales = Object.entries(localeRegistry)
 
 const launchButton = document.getElementById("launchButton");
 const useCustomDllInput = document.getElementById("use_custom_dll");
+const rmbSwapInput = document.getElementById("rmb_swap");
 const customDllInputOption = document.getElementById("customDllInputOption");
 const customDllInput = document.getElementById("customDllPath");
 const pasteLinkBtn = document.getElementById("pasteLink");
@@ -1125,9 +1126,33 @@ function updateStatus(message, options = {}) {
 }
 
 function registerPrimaryEventListeners() {
-	launchButton?.addEventListener("click", async () => {
-		const request = await buildLaunchRequest();
+	async function injectLatiteDll() {
+		invoke("inject", { request: {} }).catch((error) => {
+			console.error("Inject failed:", error);
+		});
+	}
 
+	async function injectSelectedCustomDll() {
+		const selected = await openCustomDllDialog();
+		if (selected === null) {
+			return;
+		}
+
+		const dllPath = Array.isArray(selected) ? selected[0] : selected;
+		if (dllPath) {
+			invoke("inject", { request: { dllPath } }).catch((error) => {
+				console.error("Inject failed:", error);
+			});
+		}
+	}
+
+	launchButton?.addEventListener("click", async () => {
+		if (rmbSwapInput?.checked) {
+			await injectSelectedCustomDll();
+			return;
+		}
+
+		const request = await buildLaunchRequest();
 		if (!request) {
 			return;
 		}
@@ -1140,18 +1165,12 @@ function registerPrimaryEventListeners() {
 	launchButton?.addEventListener("contextmenu", async (event) => {
 		event.preventDefault();
 
-		const selected = await openCustomDllDialog();
-		if (selected === null) {
+		if (rmbSwapInput?.checked) {
+			await injectLatiteDll();
 			return;
 		}
 
-		const dllPath = Array.isArray(selected) ? selected[0] : selected;
-
-		if (dllPath) {
-			invoke("inject", { request: { dllPath } }).catch((error) => {
-				console.error("Inject failed:", error);
-			});
-		}
+		await injectSelectedCustomDll();
 	});
 
 	browseCustomDllButton?.addEventListener("click", async () => {
