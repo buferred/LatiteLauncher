@@ -85,6 +85,7 @@
     "launcher.error.unsupportedMinecraftVersion.name": "Minecraft {} is not supported by Latite Client {}.\n\nSupported Minecraft versions: {}",
     "launcher.error.verifyInjection.name": "The launcher could not verify that Minecraft stayed open after injection.\n\n{}",
     "launcher.error.injectedProcessExited.name": "Minecraft process {} closed after DLL injection with exit code {}. The DLL may be incompatible with your Minecraft version.",
-    "launcher.error.launchTaskFailed.name": "The injection task failed unexpectedly.\n\n{}"
+    "launcher.error.launchTaskFailed.name": "The injection task failed unexpectedly.\n\n{}",
+    "launcher.settings.rmbSwap.name": "RMB swap (swap left and right click actions)"
   }
 }
