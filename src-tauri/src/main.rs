@@ -147,19 +147,6 @@ fn close_window(app_handle: tauri::AppHandle, state: State<'_, AppState>) -> Res
 }
 
 #[tauri::command]
-fn open_folder() -> Result<(), String> {
-    let folder_path = paths::get_latite_path()?;
-
-    // Use explorer to open the folder
-    std::process::Command::new("explorer")
-        .arg(folder_path.to_string_lossy().to_string())
-        .spawn()
-        .map_err(|e| format!("Failed to open folder: {}", e))?;
-
-    Ok(())
-}
-
-#[tauri::command]
 fn get_launcher_version(app_handle: tauri::AppHandle) -> String {
     app_handle.package_info().version.to_string()
 }
@@ -424,7 +411,6 @@ fn main() {
             minimize_window,
             focus_main_window,
             close_window,
-            open_folder,
             get_launcher_version,
             log_updater_event
         ])
