@@ -11,6 +11,7 @@ struct Options {
     misc_close_after_injected: bool,
     prevent_multiple_instances: bool,
     use_custom_dll: bool,
+    rmb_swap: bool,
     custom_dll_path: String,
     launcher_language: String,
     latite_build: BuildKind,
@@ -109,6 +110,7 @@ impl Default for Options {
             misc_close_after_injected: false,
             prevent_multiple_instances: true,
             use_custom_dll: false,
+            rmb_swap: false,
             custom_dll_path: String::new(),
             launcher_language: "auto".to_string(),
             latite_build: BuildKind::Release,
@@ -124,6 +126,7 @@ impl Options {
             "misc_close_after_injected" => Ok(&self.misc_close_after_injected),
             "prevent_multiple_instances" => Ok(&self.prevent_multiple_instances),
             "use_custom_dll" => Ok(&self.use_custom_dll),
+            "rmb_swap" => Ok(&self.rmb_swap),
             _ => Err(format!("Unknown option: {id}")),
         }
     }
@@ -134,6 +137,7 @@ impl Options {
             "misc_close_after_injected" => Ok(&mut self.misc_close_after_injected),
             "prevent_multiple_instances" => Ok(&mut self.prevent_multiple_instances),
             "use_custom_dll" => Ok(&mut self.use_custom_dll),
+            "rmb_swap" => Ok(&mut self.rmb_swap),
             _ => Err(format!("Unknown option: {id}")),
         }
     }
