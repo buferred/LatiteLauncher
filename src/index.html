@@ -53,14 +53,6 @@
 
         </div>
 
-        <div id="iconbar">
-          <img
-            loading="lazy"
-            src="./img/settings.svg"
-            id="settings"
-            onclick="openSettings()"
-          />
-        </div>
       </div>
 
       <div class="page settings">
@@ -257,6 +249,14 @@
               Miscellaneous
             </h2>
             <div class="settingoption">
+              <p data-i18n="launcher.settings.rmbSwap.name">RMB swap</p>
+              <input
+                class="options_input"
+                type="checkbox"
+                id="rmb_swap"
+              />
+            </div>
+            <div class="settingoption">
               <p data-i18n="launcher.settings.miscHideOnClose.name">
                 Hide to system tray on close
               </p>
@@ -451,6 +451,13 @@
       document.addEventListener("contextmenu", (event) =>
         event.preventDefault(),
       );
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "F4" && !event.repeat) {
+          event.preventDefault();
+          openSettings();
+        }
+      });
     </script>
   </body>
 </html>
