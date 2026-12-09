@@ -30,8 +30,8 @@ body {
   display: flex;
   position: relative;
   overflow: hidden;
-  height: 404px;
-  width: 598px;
+  height: 368px;
+  width: 552px;
   align-items: center;
   /* line-height: 100%; */
   padding: 26px 24px;
@@ -196,6 +196,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  align-items: center;
   flex-direction: column;
   width: 100%;
   flex: 1;
@@ -213,6 +214,8 @@ body {
   justify-content: center;
   width: 256px;
   height: 88px;
+  align-self: center;
+  margin-inline: auto;
   cursor: pointer;
   transition:
     all 0.15s ease-out,
