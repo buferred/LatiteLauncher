@@ -64,11 +64,6 @@ const launcherLanguageTrigger = document.getElementById(
 );
 const launcherLanguageMenu = document.getElementById("launcherLanguageOptions");
 const launcherLanguageValue = document.getElementById("launcherLanguageValue");
-const changelogLink = document.getElementById("changelog");
-const githubLink = document.getElementById("github");
-const discordLink = document.getElementById("discord");
-const openFolderButton = document.getElementById("openFolder");
-const launcherContainer = document.querySelector(".launcher");
 const centerSettings = document.querySelector(".centersettings");
 const latiteBuildInputs = document.querySelectorAll(".latite_build_input");
 const launcherVersionLabel = document.getElementById("launcherVersionLabel");
@@ -106,8 +101,6 @@ let currentSystemLocale = DEFAULT_LOCALE;
 let activeStatusMessage = INITIAL_STATUS_MESSAGE;
 let statusUpdateInProgress = false;
 let pendingStatusUpdate = null;
-let closeWindowTimer = null;
-let isCloseWindowInProgress = false;
 let launcherLanguageMenuDisplayTimer = null;
 let pendingLauncherUpdate = null;
 let launcherUpdateState = "idle";
@@ -1325,32 +1318,6 @@ function registerPrimaryEventListeners() {
 		}
 	});
 
-	changelogLink?.addEventListener("click", () => {
-		openUrl("https://github.com/LatiteClient/Latite/releases/latest").catch(
-			(error) => {
-				console.error("Failed to open latest changelog link:", error);
-			},
-		);
-	});
-
-	githubLink?.addEventListener("click", () => {
-		openUrl("https://github.com/LatiteClient/Latite").catch((error) => {
-			console.error("Failed to open GitHub link:", error);
-		});
-	});
-
-	discordLink?.addEventListener("click", () => {
-		openUrl("https://latite.net/discord").catch((error) => {
-			console.error("Failed to open Discord link:", error);
-		});
-	});
-
-	openFolderButton?.addEventListener("click", () => {
-		invoke("open_folder").catch((error) => {
-			console.error("Failed to open folder:", error);
-		});
-	});
-
 	latiteBuildInputs.forEach((input) => {
 		input.addEventListener("change", () => {
 			if (!input.checked) {
@@ -1523,37 +1490,10 @@ function minimizeWindow() {
 	});
 }
 
-function resetCloseWindowAnimationState() {
-	if (closeWindowTimer) {
-		clearTimeout(closeWindowTimer);
-		closeWindowTimer = null;
-	}
-
-	launcherContainer?.classList.remove("launcherCloseAnimation");
-	isCloseWindowInProgress = false;
-}
-
-function startCloseWindowAnimation() {
-	launcherContainer?.classList.add("launcherCloseAnimation");
-}
-
 function requestCloseWindow() {
-	if (isCloseWindowInProgress) {
-		return;
-	}
-
-	isCloseWindowInProgress = true;
-	startCloseWindowAnimation();
-
-	closeWindowTimer = setTimeout(async () => {
-		try {
-			await invoke("close_window");
-		} catch (error) {
-			console.error("Failed to close window:", error);
-		} finally {
-			resetCloseWindowAnimationState();
-		}
-	}, CLOSE_ANIMATION_DURATION_MS);
+	invoke("close_window").catch((error) => {
+		console.error("Failed to close window:", error);
+	});
 }
 
 async function initializeApp() {
