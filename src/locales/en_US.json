@@ -18,7 +18,7 @@
     "launcher.build.debug.desc": "Automated, experimental builds of Latite Client meant for detailed bug reports",
     "launcher.build.debugWarning.name": "These builds will run slower than Latite Release or Nightly.",
     "launcher.settings.customDllSection.name": "Custom DLL",
-    "launcher.settings.useCustomDll.name": "Use a custom DLL automatically",
+    "launcher.settings.useCustomDll.name": "Always use custom DLL",
     "launcher.settings.customDllPath.name": "Custom DLL path or URL",
     "launcher.settings.customDllPathPlaceholder.name": "Enter a DLL path or URL",
     "launcher.settings.customDllBrowse.name": "Browse",
