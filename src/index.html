@@ -51,46 +51,15 @@
             </div>
           </div>
 
-          <p class="rightClickText" data-i18n="launcher.home.launchHint.name">
-            Right click the launch button to inject custom DLLs
-          </p>
         </div>
 
-        <div id="misc">
-          <div id="infobar">
-            <div
-              class="info"
-              id="changelog"
-              data-i18n="launcher.home.changelog.name"
-            >
-              Changelog
-            </div>
-            <div
-              class="info"
-              id="credits"
-              data-i18n="launcher.home.credits.name"
-            >
-              Credits
-            </div>
-            <div
-              class="info"
-              id="openFolder"
-              data-i18n="launcher.home.openFolder.name"
-            >
-              Open Latite Folder
-            </div>
-          </div>
-
-          <div id="iconbar">
-            <img loading="lazy" src="./img/github.svg" id="github" />
-            <img loading="lazy" src="./img/discord.svg" id="discord" />
-            <img
-              loading="lazy"
-              src="./img/settings.svg"
-              id="settings"
-              onclick="openSettings()"
-            />
-          </div>
+        <div id="iconbar">
+          <img
+            loading="lazy"
+            src="./img/settings.svg"
+            id="settings"
+            onclick="openSettings()"
+          />
         </div>
       </div>
 
@@ -323,73 +292,6 @@
         </div>
       </div>
 
-      <div id="creditsModal" class="modal hidden">
-        <div class="modalOverlay"></div>
-        <div class="modalContent">
-          <div class="modalHeader">
-            <h2 data-i18n="launcher.credits.title.name">Credits</h2>
-            <img
-              src="./img/close.svg"
-              class="modalClose"
-              onclick="closeCreditsModal()"
-            />
-          </div>
-          <div class="modalBody">
-            <div class="one">
-              <p>
-                <strong data-i18n="launcher.credits.developers.name"
-                  >Developers</strong
-                >
-              </p>
-              <ul>
-                <li>
-                  <strong>JayRSky:</strong>
-                  <span data-i18n="launcher.credits.jayrskyRole.name"
-                    >Lead Client Dev</span
-                  >
-                </li>
-                <li>
-                  <strong>Plextora:</strong>
-                  <span data-i18n="launcher.credits.plextoraRole.name"
-                    >Client/Launcher Dev</span
-                  >
-                </li>
-                <li>
-                  <strong>MarioSQ:</strong>
-                  <span data-i18n="launcher.credits.mariosqRole.name"
-                    >Contributing Client Dev</span
-                  >
-                </li>
-                <li>
-                  <strong>CreativeMC:</strong>
-                  <span data-i18n="launcher.credits.creativemcRole.name"
-                    >Website/Launcher Dev</span
-                  >
-                </li>
-              </ul>
-            </div>
-            <div class="two">
-              <p>
-                <strong data-i18n="launcher.credits.contributors.name"
-                  >Contributors</strong
-                >
-              </p>
-              <p data-i18n="launcher.credits.thanks.name">
-                Special thanks to all contributors who have helped improve this
-                project.
-              </p>
-              <ul>
-                <li><strong>phase (phasephasephase)</strong></li>
-                <li><strong>soppy (soupier)</strong></li>
-                <li><strong>rice (rice.exe_)</strong></li>
-                <li><strong>vastrakai</strong></li>
-                <li><strong>Distant (d1s.tie_)</strong></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div id="updateModal" class="modal hidden" aria-hidden="true">
         <div class="modalOverlay"></div>
         <div class="modalContent updateModalContent">
@@ -545,30 +447,6 @@
         background.classList.remove("hidden");
         homePage.classList.remove("hidden");
       }
-
-      function openCreditsModal() {
-        const modal = document.getElementById("creditsModal");
-        modal.classList.remove("hidden");
-      }
-
-      function closeCreditsModal() {
-        const modal = document.getElementById("creditsModal");
-        modal.classList.add("hidden");
-      }
-
-      document
-        .getElementById("credits")
-        .addEventListener("click", openCreditsModal);
-
-      document
-        .querySelector(".modalOverlay")
-        .addEventListener("click", closeCreditsModal);
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          closeCreditsModal();
-        }
-      });
 
       document.addEventListener("contextmenu", (event) =>
         event.preventDefault(),
