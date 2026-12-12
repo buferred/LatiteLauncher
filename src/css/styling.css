@@ -1094,6 +1094,12 @@ p {
   flex: 1;
 }
 
+.openLatiteFolderButton {
+  align-self: center;
+  border-radius: 100px;
+  margin-top: 2px;
+}
+
 .customDllActionButton {
   padding: 9px 13px;
   border-radius: 12px;

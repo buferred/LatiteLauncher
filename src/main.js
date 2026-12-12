@@ -68,6 +68,7 @@ const launcherLanguageValue = document.getElementById("launcherLanguageValue");
 const centerSettings = document.querySelector(".centersettings");
 const latiteBuildInputs = document.querySelectorAll(".latite_build_input");
 const launcherVersionLabel = document.getElementById("launcherVersionLabel");
+const openLatiteFolderButton = document.getElementById("openLatiteFolderButton");
 const updateModal = document.getElementById("updateModal");
 const updateModalOverlay = updateModal?.querySelector(".modalOverlay");
 const updateModalCloseButton = document.getElementById("updateModalClose");
@@ -1126,6 +1127,12 @@ function updateStatus(message, options = {}) {
 }
 
 function registerPrimaryEventListeners() {
+	openLatiteFolderButton?.addEventListener("click", () => {
+		invoke("open_latite_folder").catch((error) => {
+			console.error("Failed to open Latite folder:", error);
+		});
+	});
+
 	async function injectLatiteDll() {
 		invoke("inject", { request: {} }).catch((error) => {
 			console.error("Inject failed:", error);

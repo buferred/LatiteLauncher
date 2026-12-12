@@ -288,6 +288,9 @@
             </div>
           </div>
 
+          <button type="button" id="openLatiteFolderButton" class="customDllActionButton openLatiteFolderButton">
+            Open Latite Folder
+          </button>
           <div class="settingsVersion" id="launcherVersionLabel"></div>
         </div>
       </div>
@@ -455,7 +458,12 @@
       document.addEventListener("keydown", (event) => {
         if (event.key === "F4" && !event.repeat) {
           event.preventDefault();
-          openSettings();
+          const settingsPage = document.querySelector(".page.settings");
+          if (settingsPage?.classList.contains("active")) {
+            returnToHome();
+          } else {
+            openSettings();
+          }
         }
       });
     </script>

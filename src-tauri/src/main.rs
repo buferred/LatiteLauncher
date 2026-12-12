@@ -147,6 +147,16 @@ fn close_window(app_handle: tauri::AppHandle, state: State<'_, AppState>) -> Res
 }
 
 #[tauri::command]
+fn open_latite_folder() -> Result<(), String> {
+    let path = paths::get_latite_path()?;
+    std::process::Command::new("explorer.exe")
+        .arg(&path)
+        .spawn()
+        .map(|_| ())
+        .map_err(|error| format!("Failed to open {} in Explorer: {error}", path.display()))
+}
+
+#[tauri::command]
 fn get_launcher_version(app_handle: tauri::AppHandle) -> String {
     app_handle.package_info().version.to_string()
 }
@@ -412,6 +422,7 @@ fn main() {
             focus_main_window,
             close_window,
             get_launcher_version,
+            open_latite_folder,
             log_updater_event
         ])
         .run(tauri::generate_context!())
